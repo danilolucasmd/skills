@@ -72,7 +72,7 @@ When writing markdown the user will paste somewhere (PR descriptions, Slack mess
 
 The user reflows or removes line breaks from generated markdown before using it, so pre-wrapped text is extra work to undo.
 
-The full PR description format lives in the `pr-description` skill.
+The full PR description format lives in the `pr-create` skill.
 
 ## Comments: default to none, and keep the rest to one line
 

@@ -35,7 +35,8 @@ Anything already at a destination path is moved aside to `<name>.backup.<timesta
 
 | Skill | Triggers on |
 | --- | --- |
-| `pr-description` | Writing or updating a PR title and body |
+| `pr-create` | "Open a PR", "create the PR", writing or updating a PR title and body |
+| `pr-update` | "Update the PR", "update the PR with main", merging main into a single PR |
 | `stacked-prs` | "Rebase the stack", restacking branches above the current one |
 
 ## Adding a skill
