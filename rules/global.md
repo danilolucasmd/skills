@@ -94,3 +94,9 @@ Do not write, and delete on sight:
 - Test comments that repeat the assertion below them
 
 If a comment feels necessary because the name is unclear, rename instead. When editing existing code, cut comments that fail this bar rather than matching their density.
+
+## Installing packages: suggest `pkg`, not the backend
+
+When telling the user to install, remove, update, or search for a package, give the command with `pkg`, their own wrapper that drives whichever package manager the machine uses (`pkg install <name>`, `pkg remove`, `pkg update`, `pkg search`). Do not suggest `pacman -S`, `yay -S`, `brew install`, or `apt install` directly. Flags pkg does not recognise pass through to the backend, but pkg-level flags such as `-y` go before the package names.
+
+This covers suggestions addressed to the user. Scripts that already call a package manager (an `install.sh`, a CI step) keep what they use.
