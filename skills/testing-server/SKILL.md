@@ -21,7 +21,7 @@ Confirm you are inside Herdr first: `test "${HERDR_ENV:-}" = 1`. If not, say so 
    1. Rerun it: `herdr pane send-keys <server-pane> ctrl+c`, wait for the prompt, then start it again.
    2. Leave it running. Report its URL from `herdr pane read` and stop.
 3. **Check for another worktree on the same port.** Run `herdr workspace list` and keep the other workspaces with the same `repo_root`. For each one, find its server tab and run `herdr pane process-info` on the server pane. If one is running, name it and ask the user to confirm stopping it before going on. If they confirm, send `ctrl+c` and confirm that pane is back at its prompt. If they decline, stop without starting anything.
-4. **Start the server.** Run `herdr pane run <server-pane> "<start command>"`. Use the command the user normally runs, taken from the project docs or their shell history, including any env vars they usually set.
+4. **Start the server.** Run `herdr pane run <server-pane> "<start command>"`. Use the project's plain start command, from its docs or scripts. Do not add env vars or options taken from shell history, and do not ask about them; the user names any they want.
 5. **Wait and report.** Run `herdr pane wait-output <server-pane> --match <ready text> --timeout 600000`, then tell the user it is ready and give the URL in its own code block. If it fails, show the error from `herdr pane read <server-pane> --source recent-unwrapped --lines 60`.
 6. **Do not change focus.** The user switches to the space and tab themselves.
 
