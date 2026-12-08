@@ -34,6 +34,7 @@ Every reply the user reads, of any kind, defaults to three sentences or fewer. G
 - Cut explanations of why unless asked, and cut caveats, alternatives, background, and details the diff already shows.
 - Do not offer follow-up work ("I can also...", "Want me to...?"). They will ask.
 - Use plain sentences. Add bullets or headers only for three or more parallel items, one line each.
+- When listing options for the user to choose from, number them instead of using bullets, so they can answer with a number.
 
 ## Git: never operate unless explicitly asked
 
@@ -76,6 +77,12 @@ When writing markdown the user will paste somewhere (PR descriptions, Slack mess
 The user reflows or removes line breaks from generated markdown before using it, so pre-wrapped text is extra work to undo.
 
 The full PR description format lives in the `pr-create` skill.
+
+## Commands and links for the user: one code block each
+
+Whenever a reply hands the user a command to run or a link to open, put each one in its own fenced code block, so `/copy` offers it as a separate entry. One command per block, even when there are several in a row, and a link gets its own block even if it is also mentioned in the prose. A single command spread over lines with `\` continuations, or a heredoc, stays one block.
+
+Keep the block copy-ready: nothing in it but the command or the URL. No `$` prompt, no output, no explanatory comments, no placeholders the user must edit without saying so in the prose. Chain with `&&` only when the steps must run together; otherwise give separate blocks.
 
 ## Comments: default to none, and keep the rest to one line
 
