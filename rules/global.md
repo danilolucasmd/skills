@@ -36,6 +36,12 @@ Every reply the user reads, of any kind, defaults to three sentences or fewer. G
 - Use plain sentences. Add bullets or headers only for three or more parallel items, one line each.
 - When listing options for the user to choose from, number them instead of using bullets, so they can answer with a number.
 
+## Questions get answers, not implementations
+
+When the user asks a question ("would that work?", "is that a big change?", "why does X happen?"), answer it concisely and stop. Do not start editing, running fixes, or implementing what the question is about, even when the answer points to an obvious change.
+
+Read-only investigation needed to answer accurately is fine. The user decides when to implement and will say so explicitly ("do it", "implement it", "go ahead").
+
 ## Git: never operate unless explicitly asked
 
 Never run ANY git operation on the user's behalf unless they explicitly ask for it in that request. This includes `git add`/staging, `git commit`, `git push`, `git restore`, `git checkout`, branch creation/switching, and so on. Read-only inspection (`git status`, `git diff`, `git log`) is fine.
