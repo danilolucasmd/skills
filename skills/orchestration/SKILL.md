@@ -1,6 +1,6 @@
 ---
 name: orchestration
-description: Split one batch of work into several PRs and run each in its own Herdr worktree space with its own coding agent, while this session stays the orchestrator. Use when the user says "orchestrate these", "make a worktree for each one", "one PR per task", "each in its own branch and PR", "spin up a session for each", "fan these out", "add a worktree in herdr for each", or lists several tasks and asks for a separate branch, worktree, or agent per task. Also use when they come back to the orchestrator session to ask how the PR sessions are doing, or to send an update to one of them.
+description: Split one batch of work into several PRs and run each in its own Herdr worktree space with its own coding agent, while this session stays the orchestrator. Use when the user says "orchestrate these", "make a worktree for each one", "one PR per task", "each in its own branch and PR", "spin up a session for each", "fan these out", "add a worktree in herdr for each", or lists several tasks and asks for a separate branch, worktree, or agent per task. Also use when they come back to the orchestrator session to ask how the PR sessions are doing, or to send an update to one of them. Also use when they say "lets test X", "start the server on Y", or "next one" to move testing between the PR worktrees; the server itself is run through the `testing-server` skill.
 ---
 
 # Roles
@@ -57,6 +57,15 @@ Send each brief as soon as its space is ready: `herdr agent prompt <name> "<brie
 - When the user gives an update for one PR (new copy, a design decision), send it with `herdr agent prompt <name> "..."`. A prompt sent while the agent is working is queued and applied when it reaches it. Say so.
 - A session in `blocked` state is waiting on an approval or a question. Show the user what it is asking; do not answer it on their behalf.
 - Do not close panes, tabs, or workspaces you did not create.
+
+# Testing one PR at a time
+
+The user tests the PRs one by one and moves between them: "lets test X", "start the server on Y", "next one". They can ask either here in the orchestrator or in that PR's own session.
+
+- **In the orchestrator:** resolve X to its worktree space by branch, ticket, or task name, asking if it is ambiguous. Then follow the `testing-server` skill with that space as the target.
+- **In a PR session:** the session follows `testing-server` with its own space as the target.
+
+`testing-server` handles the server tab, a server that is already running, and another worktree's server on the same port.
 
 # Outward-facing actions
 
